@@ -1,55 +1,114 @@
-# GlitchCam — Linux Mint
+# GlitchCam 🎥✨
 
-Desktop webcam/video glitch studio.
+GlitchCam یک برنامه پایتونی برای اعمال افکت‌های تصویری (Glitch، Surreal و ...) روی وبکم است.
 
-## Features
-- Live webcam preview with glitch effects
-- Record the processed webcam **with microphone sound** to MP4 (H.264 + AAC)
-- Import a video and prepare a square Telegram video message (**keeps the audio**; videos without sound are rejected)
-- Send directly from your personal Telegram account (Telethon). **You log in only once** — the session is saved
+---
 
-## Install
-```bash
-sudo apt update
-sudo apt install ffmpeg pulseaudio-utils python3-venv python3-pip libgl1 libglib2.0-0 libxcb-cursor0 -y
-cd GlitchCam
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python main.py
-```
+## 📋 پیش‌نیازها
 
-## Telegram setup
-1. Create an API application at https://my.telegram.org and copy `api_id` and `api_hash`.
-2. Enter them in the Telegram tab with the destination (`@username`, chat ID, or `me` for Saved Messages) and press Save.
-3. Press **Log in to Telegram** once. Enter your phone number, the code and (if enabled) your 2FA password in the dialogs.
-4. The session is stored in `~/.config/GlitchCam/personal_account.session` (folder mode 700, file mode 600). From now on sending needs no login.
-   - Treat that file like a password. Never share it or upload it to GitHub.
-   - If you change `api_id`, or terminate the session in Telegram → Settings → Devices, log in again.
+- **پایتون 3.8 یا بالاتر** (در ویندوز حتماً هنگام نصب گزینه **Add Python to PATH** را تیک بزنید)
+- **Linux** (تست شده روی Linux Mint) یا **Windows 10/11**
 
-## Recording with sound
-Tick **Record microphone** and choose the input (`default` is the system default). After you stop, the app muxes video and audio and selects the file in the Video Converter tab, ready for "Prepare Round Video" and sending.
+---
 
-## Limits
-Video messages are max 60 s, 640×640, H.264 + AAC mono.
+## 🐧 اجرا در لینوکس (Linux)
 
-## Effects (136 in the Effect drop-down)
-- 6 classic + 30 original effects (`glitchcam/effects.py`)
-- **Pack 1 - Scary / noisy / glitchy (50)** - `glitchcam/horror_effects.py`
-  Static Storm, Tile Scramble, Void Noise, Drip Smear, Edge Ghost, Datamosh Smear, Bitcrush Color, Cursed Mosaic, Scan Tear,
-  Row/Column Scramble, Channel Chaos, Hex Dump, Dead Channel, Analog Horror, Tracking Error, Dread Fog, Depth Void,
-  Threshold Static, Rorschach, Watching Eyes, Vein Crawl, Stretch Streaks, Pixel Rain, Bloom Burn, Inverted Dread, Frame Stutter,
-  Slitscan Horror, Scream Zoom, Feedback Tunnel, Fractured Mirror, Dither Dread, Glyph Corrupt, Hallucination, Burnt Film,
-  CCTV Death, Blackout Strobe, Fluted Glass, Shatter Cells, Pixel Rot, Lens Rot, Radial Smear, Entropy Decay, Cursed Palette,
-  Null Signal, Spectral Blotch, Infrared Corruption, Subliminal Words, Inverted Ghost, JPEG Death
-- **Pack 2 - Surreal / abstract (50)** - `glitchcam/surreal_effects.py`
-  Polar Warp, Log-Polar Tunnel, Mandala, Mirror Tiles, Tiny Planet, Crystallize, Stained Glass, Oil Paint, Pencil Ghost, Comic Ink,
-  Halftone Dots, Gradient Rainbow, Emboss Void, Heat Haze, Ripple Pond, Black Hole, Bulge Chaos, Glass Orbs, Rubber Sheet, Row Melt,
-  RGB Time Split, Motion Neon, Spectral Motion, Movement Only, Long Exposure, Droste Tunnel, Video Wall Chaos, Slot Machine,
-  Sorted Skyline, Watercolor Bleed, Topo Lines, Psy Hue Spin, Duotone Drift, Inferno Flow, Frostbite, Sumi-e Ink, Gameboy Dither,
-  Teletext, Radar Sweep, Sonar Rings, Barcode Reveal, Blinds Shift, Dust Disintegrate, Zoom Echo Rainbow, Solar Flare,
-  Scribble Edges, Photo Finish, Lego Bricks, Game Of Life, Flow Field Paint
+1. پروژه را دانلود و استخراج کنید.
+2. ترمینال را در پوشه پروژه باز کنید و دستور زیر را اجرا کنید تا فایل‌ها قابل اجرا شوند:
+   ```bash
+   chmod +x start.sh GlitchCam.desktop
 
-The **Intensity** slider changes how destructive each effect is. Some effects are time-based (Entropy Decay, Dust Disintegrate,
-Radar Sweep...) or motion-based (Motion Neon, Movement Only, Spectral Motion) - move in front of the camera to see them work.
-Adding your own: write `fx(frame_bgr, strength) -> frame_bgr` and register it in a pack's dictionary.
+برنامه را اجرا کنید (یکی از دو روش زیر):
+
+    روش اول (توصیه‌شده): روی فایل GlitchCam.desktop دابل‌کلیک کنید.
+
+    روش دوم: در ترمینال دستور زیر را بزنید:
+   ./start.sh
+   (اختیاری) برای اضافه کردن برنامه به منوی برنامه‌های سیستم:
+   cp GlitchCam.desktop ~/.local/share/applications/
+       سپس در منوی جستجوی سیستم عبارت GlitchCam را جستجو کنید.
+
+را با راست‌کلیک→ Edit باز کنید و در انتهای آن (قبل از pause) دستور type error.log را اضافه کنید.
+    سپس در منوی جستجوی سیستم عبارت GlitchCam را جستجو کنید.
+
+    ⚠️ نکته مهم: فایل GlitchCam.desktop باید حتماً در کنار فایل start.sh و بقیه کدها باشد. اگر آن را به تنهایی جابه‌جا کنید، کار نمی‌کند.
+
+
+
+🪟 اجرا در ویندوز (Windows)
+
+    مطمئن شوید پایتون نصب است (از python.org دانلود کنید و گزینه Add Python to PATH را تیک بزنید).
+
+    پروژه را دانلود و استخراج کنید.
+
+    روی فایل run.bat دابل‌کلیک کنید.
+
+    در اولین اجرا، محیط مجازی ساخته می‌شود و کتابخانه‌های مورد نیاز نصب می‌شوند (کمی طول می‌کشد). سپس برنامه اجرا می‌شود.
+
+    💡 اگر پنجره سیاه باز شد و بسته شد، به این معنی است که خطایی رخ داده است. برای دیدن خطا، run.bat را با راست‌کلیک → Edit باز کنید و در انتهای آن (قبل از pause) دستور type error.log را اضافه کنید.
+🛠️ ساختار پروژه:
+GlitchCam/
+├── main.py               # فایل اصلی برنامه
+├── glitchcam/            # ماژول‌های برنامه (effects, media, window و ...)
+├── requirements.txt      # لیست کتابخانه‌های مورد نیاز
+├── start.sh              # اسکریپت اجرا در لینوکس
+├── GlitchCam.desktop     # فایل میانبر دسکتاپ لینوکس
+├── run.bat               # اسکریپت اجرا در ویندوز
+└── README.md             # همین فایل
+
+❓ عیب‌یابی
+در لینوکس برنامه باز نمی‌شود:
+
+    ترمینال را در پوشه پروژه باز کنید و دستور ./start.sh را اجرا کنید. اگر خطایی دیدید، آن را در Issues مطرح کنید.
+
+    مطمئن شوید python3-venv نصب است:
+    bash
+
+    sudo apt install python3-venv
+
+در ویندوز برنامه باز نمی‌شود:
+
+    مطمئن شوید پایتون در PATH قرار دارد (در CMD دستور python --version را امتحان کنید).
+
+    فایل run.bat را با Run as administrator اجرا کنید.
+
+خطای نصب کتابخانه‌ها:
+
+    در لینوکس: .venv/bin/pip install -r requirements.txt
+
+    در ویندوز: .venv\Scripts\pip install -r requirements.txt
+
+
+در ویندوز برنامه باز نمی‌شود:
+
+    مطمئن شوید پایتون در PATH قرار دارد (در CMD دستور python --version را امتحان کنید).
+
+    فایل run.bat را با Run as administrator اجرا کنید.
+
+خطای نصب کتابخانه‌ها:
+
+    در لینوکس: .venv/bin/pip install -r requirements.txt
+
+    در ویندوز: .venv\Scripts\pip install -r requirements.txt
+
+🤝 مشارکت
+
+اگر باگ یا پیشنهادی دارید، خوشحال می‌شوم در Issues یا Pull Requests مطرح کنید.
+📄 مجوز
+
+این پروژه تحت مجوز MIT منتشر شده است. استفاده و تغییر آن آزاد است.
+
+
+
+
+---
+
+### نکته‌های مهم قبل از آپلود:
+- این README را در گیت‌هاب جایگزین فایل قبلی کنید.
+- مطمئن شوید فایل‌های `start.sh`، `GlitchCam.desktop`، `run.bat` و `requirements.txt` حتماً در مخزن وجود دارند.
+- اگر مجوز MIT برایتان مناسب نیست، می‌توانید بخش مجوز را حذف کنید یا به مجوز دیگری تغییر دهید.
+
+اگر خواستید بخشی اضافه/کم شود (مثلاً تصاویر از محیط برنامه، GIF، یا لینک دانلود)، بگویید تا ویرایش کنم.
+
+
+
