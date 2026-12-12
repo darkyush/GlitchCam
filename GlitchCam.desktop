@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
 Name=GlitchCam
-Comment=اجرای برنامه GlitchCam
-Exec=/home/pedram/Downloads/GlitchCam/start.sh
+Comment=Run GlitchCam
+Exec=bash -c 'cd "$(dirname "$1")" && ./start.sh' _ %k
 Icon=applications-multimedia
 Terminal=false
 Categories=Utility;AudioVideo;
