@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=GlitchCam
+Comment=اجرای برنامه GlitchCam
+Exec=/home/pedram/Downloads/GlitchCam/start.sh
+Icon=applications-multimedia
+Terminal=false
+Categories=Utility;AudioVideo;
